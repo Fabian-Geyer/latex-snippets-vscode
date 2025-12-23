@@ -1,0 +1,51 @@
+# These are additional Latex snippets extending https://github.com/Einlar/latex_snippets/tree/master?tab=readme-ov-file
+
+# Many of the snippets used are inspired by https://github.com/artisticat1/obsidian-latex-suite
+# Superscript and subscript snippets 
+snippet ho "superscript" A
+^{$1}$0
+endsnippet
+
+snippet `_` "subscript" A
+_{$1}$0
+endsnippet
+
+
+# Auto letter subscript (x2 -> x_{2})
+snippet `([A-Za-z])(\d)` "Auto subscript" A
+``rv = m[1] + "_{" + m[2] + "}"``
+endsnippet
+
+# Simple Fraction
+snippet // "Fraction" A
+\frac{$1}{$2}$0
+endsnippet
+
+# Square Root
+snippet sq "Square Root" A
+\sqrt{$1}$0
+endsnippet
+
+# Automatic backslash for common functions like sin, cos, tan, log, ln, exp
+snippet `(?<!\\)(sin|cos|tan|csc|sec|cot|log|ln|exp)` "Auto backslash trig/logs" A
+\\``rv = m[1]`` $0
+endsnippet
+
+snippet dm "Display Math" A
+\[
+$1
+\]
+$0
+endsnippet
+
+snippet pmat "Parentheses matrix" A
+\begin{pmatrix}
+$1
+\end{pmatrix}$0
+endsnippet
+
+snippet align "Align environment" A
+\begin{align}
+$1
+\end{align}$0
+endsnippet
