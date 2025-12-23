@@ -1,7 +1,6 @@
 global
 function math(context) {
-    // This looks at the scopes your inspector showed
-    return context.scopes.some(s => s.includes("math"));
+    return context.scopes.some(s => s.startsWith("meta.math"));
 }
 endglobal
 
@@ -63,4 +62,25 @@ snippet align "Align environment" A
 \begin{align}
 $1
 \end{align}$0
+endsnippet
+
+
+context math(context)
+snippet lim "Limit" A
+\lim_{${1:n} \to ${2:\infty}} $0
+endsnippet
+
+context math(context)
+snippet ddx "Leibniz Derivative" A
+\frac{d${1:y}}{d${2:x}} $0
+endsnippet
+
+context math(context)
+snippet pdd "Partial Derivative" A
+\frac{\partial ${1:f}}{\partial ${2:x}} $0
+endsnippet
+
+context math(context)
+snippet sum "Summation" A
+\sum_{${1:i}=${2:1}}^{${3:n}} $0
 endsnippet
